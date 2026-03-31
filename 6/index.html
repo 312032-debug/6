@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>CH04 雲端應用 4-1~4-6 + 參考試題 隨堂練習（僅選擇題）</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui}
+body{max-width:1200px;margin:30px auto;padding:0 20px;background:#5050509f}
+.question{margin:20px 0;padding:15px;border-radius:10px;background:#666666}
+.question-wrong{background:#fff1f0;border:1px solid #ff4d4f}
+.question-correct{background:#f0fff4;border:1px solid #42b983}
+.answer{margin-top:8px;color:#1890ff;font-weight:bold}
+button{padding:10px 20px;background:#42b983;color:white;border:none;border-radius:8px;cursor:pointer;margin:10px 5px}
+#resetBtn{background:#ff7875}
+.score{font-size:20px;font-weight:bold;color:#2c7;margin:20px 0}
+h1,h2{text-align:center;color:#333}
+.question p{white-space:pre-line;line-height:1.6}
+/* 表格樣式優化 */
+.question table{border-collapse:collapse;margin:10px 0;width:100%;}
+.question table td, .question table th{border:1px solid #ccc;padding:8px;text-align:center;}
+.question table th{background:#f0f0f0;}
+</style>
+</head>
+<body>
+<h1>CH04 雲端應用 4-1~4-6 + 參考試題 隨堂練習</h1>
+<button onclick="submitExam()">交卷 打分</button>
+<button id="resetBtn" onclick="renderExam()">重新作答</button>
+<div id="exam"></div>
+<div class="score" id="scoreResult"></div>
+
+<script>
+// 包含4-1、4-2、4-3、4-4、4-5、4-6節 + 參考試題 + 新增題目 所有選擇題
+const questions = [
+//=====================
+// 4-1 節 隨堂練習 選擇題
+//=====================
+{
+  q: "下列哪個雲端儲存服務，不支援 Android 系統？",
+  options: ["A. Google 雲端硬碟","B. Dropbox","C. iCloud","D. OneDrive"],
+  correct: "C"
+},
+{
+  q: "下列哪個雲端儲存服務，提供了「檔案請求」功能，可以快速地向他人收取檔案，並讓成員共同編輯檔案？",
+  options: ["A. Google 雲端硬碟","B. Dropbox","C. iCloud","D. OneDrive"],
+  correct: "B"
+},
+{
+  q: "下列關於密碼的設定，何者不正確？",
+  options: ["A. 使用個人資料當作密碼最方便","B. 密碼長度最好 12 位數以上","C. 最好設定不同組合的字母串","D. 避免在各個網站使用同一組密碼"],
+  correct: "A"
+},
+{
+  q: "下列關於 Google 雲端硬碟的敘述，何者正確？",
+  options: ["A. 只能在線上使用","B. 不支援 iOS 系統","C. 只能儲存圖片格式的檔案","D. 可以在 iPad 上使用"],
+  correct: "D"
+},
+{
+  q: "將 Google 雲端硬碟中的檔案刪除時，該檔案會被移至？",
+  options: ["A. 直接刪除","B. 刪除資料夾","C. 垃圾桶","D. 雲端硬碟資料夾"],
+  correct: "C"
+},
+{
+  q: "在 Google 雲端硬碟中，若要快速預覽一個檔案，下列哪一組操作方式是正確的？",
+  options: ["A. 右鍵點擊檔案後選擇「下載」","B. 按下 Ctrl + Alt + P 快速鍵","C. 拖曳檔案到桌面後打開","D. 按住 Shift 鍵並雙擊檔案"],
+  correct: "B"
+},
+{
+  q: "下列關於 Google 雲端硬碟 App 的敘述，何者不正確？",
+  options: ["A. 可以直接使用相機功能上傳照片","B. 無法將檔案分享給好友","C. 可以建立 Google 文件","D. 具有搜尋功能"],
+  correct: "B"
+},
+
+//=====================
+// 4-2 節 隨堂練習 選擇題
+//=====================
+{
+  q: "下列關於 Google 日曆的敘述，何者不正確？",
+  options: ["A. 建立活動時可以設定通知時間","B. 無法建立週期性活動","C. 在建立活動時，可以用顏色來區別活動重要性","D. 在建立活動時，可以邀請朋友參與活動"],
+  correct: "B"
+},
+{
+  q: "在 Google 日曆中，如何最有效地處理每週五都要進行的會議行程？",
+  options: ["A. 建立週期性活動，設定每週五重複","B. 每週手動建立一次新活動","C. 建立 365 個活動，涵蓋整年的每個週五","D. 建立一個全年有效的活動"],
+  correct: "A"
+},
+{
+  q: "下列關於 Google 日曆共用設定的敘述，何者不正確？",
+  options: ["A. 設定共用時，可以將日曆設定為只能變更活動","B. 可以邀請多位朋友共用","C. 只能邀請一位朋友共用","D. 設定共用時，可以將日曆設定為查看所有活動詳細資訊"],
+  correct: "C"
+},
+
+//=====================
+// 4-3 節 隨堂練習 選擇題
+//=====================
+{
+  q: "在 Google 表單中，若要建立單行文字時，應該使用下列哪種類型，最為適當？",
+  options: ["A. 簡答","B. 詳答","C. 核取方塊","D. 選擇題"],
+  correct: "A"
+},
+{
+  q: "在 Google 表單中，若要建立單選題時，應該使用下列哪種類型，最為適當？",
+  options: ["A. 簡答","B. 詳答","C. 核取方塊","D. 選擇題"],
+  correct: "D"
+},
+{
+  q: "在 Google 表單中，若要讓填答者可以按照等級評比選項填寫答案，應該使用下列哪種類型，最為適當？",
+  options: ["A. 下拉式選單","B. 核取方塊格","C. 線性刻度","D. 選擇題"],
+  correct: "C"
+},
+{
+  q: "阿樂使用 Google 表單製作一份「午餐訂購單」，表單中包含「員工編號」、「主餐選擇(五選一)」、「是否加購飲料(是/否)」及「飲料種類(多選題)」等項目。根據這些項目的性質，下列何者配對正確？",
+  options: ["A. 「員工編號」可以使用「詳答」類型","B. 「主餐選擇」可以使用「下拉式選單」類型","C. 「是否加購飲料」可以使用「核取方塊」類型","D. 「飲料種類(多選題)」可以使用「選擇題」類型"],
+  correct: "B"
+},
+{
+  q: "老師想要讓學生對這次課程的滿意度進行評分，並希望使用「星形圖示」呈現，讓學生以1到5顆星來表示滿意程度。請問老師在 Google 表單中，應使用哪一種題目類型來達成這個需求？",
+  options: ["A. 選擇題","B. 線性刻度","C. 評分","D. 詳答"],
+  correct: "C"
+},
+{
+  q: "在 Google 表單中，若要將表單傳送出去時，無法使用下列哪種方式來傳送？",
+  options: ["A. 電子郵件","B. 連結網址","C. 使用 Facebook 傳送","D. 使用 Google 文件"],
+  correct: "D"
+},
+{
+  q: "在 Google 表單中，要查看「所有題目的回覆結果」時，要進入哪個頁面中？",
+  options: ["A. 摘要","B. 問題","C. 個別","D. 題目"],
+  correct: "A"
+},
+{
+  q: "下列關於 Google 表單的敘述，何者不正確？",
+  options: ["A. 在製作表單時，表單中的題目順序可以隨時更換","B. 表單無法限制每個人只能填寫一次","C. 表單允許填答者提交後再編輯表單","D. 表單可以直接轉換成 HTML 語法，直接嵌入於網頁中"],
+  correct: "B"
+},
+
+//=====================
+// 4-4 節 隨堂練習 選擇題
+//=====================
+{
+  q: "NotebookLM 最主要的用途是什麼？",
+  options: ["A. 線上剪輯影片","B. 撰寫程式碼並部署到雲端","C. 整合 AI 能力來輔助學習與知識整理","D. 製作簡報動畫"],
+  correct: "C"
+},
+{
+  q: "下列哪一項不是 NotebookLM 的功能？",
+  options: ["A. 對文件內容進行提問與引用原文","B. 自動整理行程並加入 Google 日曆","C. 將多份筆記資訊串聯建立知識","D. 生成內容摘要與章節大綱"],
+  correct: "B"
+},
+{
+  q: "NotebookLM 的內容回答是根據哪裡的資料來產生？",
+  options: ["A. Google 搜尋結果","B. 使用者上傳的資料","C. AI 自行搜尋的網路文章","D. 預設的網路百科全書"],
+  correct: "B"
+},
+{
+  q: "NotebookLM 可上傳的資料類型不包含下列哪一種？",
+  options: ["A. Google 文件","B. YouTube 連結","C. 網頁文章","D. 壓縮檔 (.zip)"],
+  correct: "D"
+},
+{
+  q: "NotebookLM 的「語音摘要」功能會產出什麼類型的檔案？",
+  options: ["A. .mp4","B. .txt","C. .wav","D. .docx"],
+  correct: "C"
+},
+
+//=====================
+// 4-5 節 隨堂練習 選擇題
+//=====================
+{
+  q: "阿中上網觀看《我的婆婆怎麼那麼可愛》，觀看時不需要將檔案完整下載就可以線上觀看，原因是該網站於傳遞影音資料時，採用以下哪種技術？",
+  options: ["A. 不斷網技術","B. 串流技術","C. 壓縮技術","D. 數位技術"],
+  correct: "B"
+},
+{
+  q: "下列關於多媒體串流技術的描述，何者正確？",
+  options: ["A. 串流系統無法保護內容的智慧財產權，內容隨時可以下載儲存","B. 串流內容會直接儲存在本機設備上，佔用儲存空間","C. 串流內容無法直接被下載或儲存，並會搭配數位版權管理技術保護內容","D. 串流系統不支持即時播放，需要先下載完整檔案後才可播放"],
+  correct: "C"
+},
+{
+  q: "下列哪一種格式是由 Google 推廣，適用於網頁串流播放？",
+  options: ["A. DASH","B. HLS","C. WebM","D. Flash"],
+  correct: "C"
+},
+{
+  q: "下列何者為 Apple 推出的串流技術？",
+  options: ["A. DASH","B. HLS","C. WebM","D. Flash"],
+  correct: "B"
+},
+{
+  q: "在「MOV、FLV、MPEG、MP4、AVI、WMV」格式中，YouTube 可上傳的影片格式有幾種？",
+  options: ["A. 1種","B. 3種","C. 5種","D. 6種"],
+  correct: "D"
+},
+{
+  q: "YouTube 建議上傳影片時，影片解析度與尺寸為下列何者？",
+  options: ["A. 480p，1:1","B. 1080p，16:9","C. 240p，4:3","D. 720p，9:16"],
+  correct: "B"
+},
+{
+  q: "YouTube Shorts 短影片的錄製時間限制為多少？",
+  options: ["A. 最長 1 分鐘","B. 最短 3 分鐘","C. 最長 3 分鐘","D. 最長 5 分鐘"],
+  correct: "C"
+},
+{
+  q: "在 YouTube 中的影片可經由以下哪種方式分享？",
+  options: ["A. Facebook","B. 電子郵件","C. X","D. 以上皆可"],
+  correct: "D"
+},
+{
+  q: "下列哪一個是 Facebook 短影音的營利方式？",
+  options: ["A. 超級感謝","B. Shorts 分潤計畫","C. Reels 廣告營利與獎勵計畫","D. MP4 授權計畫"],
+  correct: "C"
+},
+{
+  q: "下列關於網路直播的敘述，何者正確？",
+  options: ["A. 直播內容會自動下載到本機","B. 網路直播無法與觀眾互動","C. 直播平台操作繁瑣且不普及","D. 直播具有即時性與互動性"],
+  correct: "D"
+},
+{
+  q: "著名的「Twitch」網站是屬於下列何種平台？",
+  options: ["A. 網路直播平台","B. 影音平台","C. 入口網站","D. 電子商務網站"],
+  correct: "A"
+},
+{
+  q: "下列何者為「音樂串流平台」？",
+  options: ["A. Netflix","B. Spotify","C. friDay","D. HBO Max"],
+  correct: "B"
+},
+
+//=====================
+// 4-6 節 隨堂練習 選擇題
+//=====================
+{
+  q: "泰勒絲想要來臺灣旅遊，她最想去的地方是故宮博物院，但她對臺灣的地理位置不熟，不知該如何前往，請問她可以使用下列哪套 App 查詢旅程時間、行車路線，或可搭乘的交通工具？",
+  options: ["A. 省道即時路況","B. 台灣公車通","C. 高速公路 1968","D. Google 地圖"],
+  correct: "D"
+},
+{
+  q: "市長每天都要搭公車到市政府上班，為了能有效掌握公車到站時間，市長可以在行動裝置中安裝下列哪套 App，查詢公車到站時間？",
+  options: ["A. 省道即時路況","B. 台灣公車通","C. 高速公路 1968","D. 國道一路通"],
+  correct: "B"
+},
+{
+  q: "小英想要隨時查詢自己最近一次的牙科就醫紀錄，請問小英可以在行動裝置中安裝下列哪套 App，進行查詢？",
+  options: ["A. 全民健保行動快易通健康存摺","B. 行動自然人憑證","C. 警政服務","D. Coursera"],
+  correct: "A"
+},
+{
+  q: "下列哪套 App 是生產力工具，結合了筆記、任務管理、資料庫、行事曆與協作功能於一體，適合需要整合各類資訊與任務管理的使用者？",
+  options: ["A. Coursera","B. TED","C. Notion","D. Lingvist"],
+  correct: "C"
+},
+{
+  q: "下列哪套 AI 工具，是由 OpenAI 開發的 AI 聊天助理 App？",
+  options: ["A. Perplexity","B. ChatGPT","C. Claude","D. Gemini"],
+  correct: "B"
+},
+{
+  q: "下列哪套 AI 工具，是搜尋引擎和知識平台，它結合了傳統搜尋引擎的廣泛檢索能力與大型語言模型的對話和摘要能力？",
+  options: ["A. Perplexity","B. Notion","C. Suno","D. Evernote"],
+  correct: "A"
+},
+
+//=====================
+// 參考試題 選擇題
+//=====================
+{
+  q: "用 Google 表單製作問卷時，①至⑤的情境敘述，下列哪一個選項的組合完全正確？\n①人類血型可用「選擇題」提供點選\n②用一個「下拉式選單」可完成多種興趣的選擇\n③個人姓名及電話可用「線性刻度」給予直接填寫\n④提供 5 個開會時間可用「核取方塊」給予勾選有空時段\n⑤可用「簡答」並搭配 Shift + Enter 組合鍵可進行多行輸入",
+  options: ["A. ①、②","B. ①、④","C. ③、④","D. ③、⑤"],
+  correct: "B"
+},
+{
+  q: "數學老師要請全班 50 位同學，每一位同學都喝一杯手搖飲。老師請小明用 Google 表單設計一份問卷，讓全班同學能各自上網登記，小明再依據登記後的資料進行採購，數學老師並可做後續的統計分析。表單設計分為兩區段，第一區段基本資料與第二區段點餐資料，共 5 項輸入資料：\n①姓名 ②性別 ③手搖飲種類十選一 ④手搖飲甜度五選一（正常甜、七分甜、五分甜、三分甜與無糖） ⑤手搖飲冰塊量四選一（正常冰、少冰、微冰與去冰）\n小明熟悉 5 種 Google 表單問題類型：(甲)簡答、(乙)選擇題、(丙)下拉式選單、(丁)核取方塊與(戊)線性刻度，其依據輸入資料的屬性選用問題類型，下列組合何者最適合？\n<table><thead><tr><th></th><th>(甲)簡答</th><th>(乙)選擇題</th><th>(丙)下拉式選單</th><th>(丁)核取方塊</th><th>(戊)線性刻度</th></tr></thead><tbody><tr><td>(A)</td><td>①</td><td>②</td><td>③</td><td>④</td><td>⑤</td></tr><tr><td>(B)</td><td>①</td><td>③</td><td>②</td><td></td><td>④⑤</td></tr><tr><td>(C)</td><td>①</td><td>②</td><td>③④⑤</td><td></td><td></td></tr><tr><td>(D)</td><td>②</td><td>①</td><td>③</td><td>④⑤</td><td></td></tr></tbody></table>",
+  options: ["A. 選項A","B. 選項B","C. 選項C","D. 選項D"],
+  correct: "C"
+},
+{
+  q: "有關 Google 表單的敘述，下列何者錯誤？",
+  options: ["A. Google 表單除方便製作線上問卷也可以線上考試","B. 當所有同學填寫表單後，小明可以用回覆鈕追蹤同學回覆的內容","C. 小明將問卷設計完後，可以使用連結的方式傳給班上所有同學來填寫問卷","D. 數學老師可用 Google 文件直接統計分析回覆資料，如：最受歡迎的飲料種類"],
+  correct: "D"
+},
+
+//=====================
+// 新增選擇題 (109/110統測)
+//=====================
+{
+  q: "關於網路紅人建立直播頻道秀自己，下列敘述之行為何者最正確？",
+  options: ["A. 對於喜愛的網路紅人，欣賞歸欣賞，仍應遵守法律","B. 學習網路紅人為了拍美照，恣意闖入管制鐵路軌道取景","C. 對於支持的網路紅人賣的商品，不用懷疑是否違法，買就對了","D. 追隨網路紅人教學而逃捷運票、違反航空公司規定在搭飛機時全程開啟錄影拍片"],
+  correct: "A"
+},
+{
+  q: "關於雲端儲存空間，又稱為雲端硬碟（如 Google Drive 等等），下列敘述何者正確？",
+  options: ["A. 從雲端硬碟下載資料時，因為不需要經過閘道器，因此可以快速下載大量的資料","B. 在臺灣上傳了影片類型的檔案到雲端硬碟之後，無法分享檔案給不同國家的朋友","C. 雲端硬碟中的檔案可以使用 URL 位址來分享給朋友，方便朋友下載","D. 上傳了有電腦病毒的檔案到雲端硬碟，再下載回來之後，該電腦病毒就會被移除"],
+  correct: "C"
+}
+];
+
+//===== 渲染題目 =====
+function renderExam() {
+  let html = '';
+  questions.forEach((item, idx) => {
+    html += `<div class="question" id="q${idx}">`;
+    html += `<p>${idx+1}. ${item.q}</p>`;
+    
+    // 渲染選擇題選項
+    item.options.forEach(opt => {
+      html += `<label style="display:block;margin:5px 0">
+        <input type="radio" name="q${idx}" value="${opt.charAt(0)}"> ${opt}
+      </label>`;
+    });
+    
+    html += `<div class="answer" id="ans${idx}" style="display:none"></div>`;
+    html += `</div>`;
+  });
+  document.getElementById("exam").innerHTML = html;
+  document.getElementById("scoreResult").innerText = "";
+}
+
+//===== 交卷批改 =====
+function submitExam() {
+  let correct = 0, total = questions.length;
+  questions.forEach((item, idx) => {
+    const qDiv = document.getElementById(`q${idx}`);
+    const ansDiv = document.getElementById(`ans${idx}`);
+    qDiv.classList.remove("question-correct","question-wrong");
+    let userAns = "";
+
+    // 處理選擇題答案
+    let opts = document.getElementsByName(`q${idx}`);
+    for (let o of opts) if (o.checked) userAns = o.value;
+    
+    // 判斷正確/錯誤
+    if (userAns === item.correct) { 
+      correct++; 
+      qDiv.classList.add("question-correct"); 
+    } else { 
+      qDiv.classList.add("question-wrong"); 
+    }
+    
+    // 顯示正確答案
+    ansDiv.innerText = "答案：" + item.correct;
+    ansDiv.style.display = "block";
+  });
+
+  // 顯示分數
+  document.getElementById("scoreResult").innerText =
+    `得分：${correct} / ${total}　正確：${correct} 題　錯誤：${total-correct} 題`;
+}
+
+//===== 初始化 =====
+renderExam();
+</script>
+</body>
+</html>
